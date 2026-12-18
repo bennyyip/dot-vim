@@ -11,3 +11,7 @@ highlight link odinOr Operator
 highlight link odinDeref Operator
 
 syntax keyword odinType cstring16 string16
+
+
+syntax region odinShebangComment start=/#!/ end=/$/  contains=@Spell,odinTodo
+highlight def link odinShebangComment Comment

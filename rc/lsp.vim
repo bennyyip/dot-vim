@@ -178,6 +178,16 @@ if executable('zls')
   })
 endif
 # }}}
+# nu {{{1
+if executable('nu')
+  lsp_servers->add({
+    name: 'nu',
+    args: ['--lsp'],
+    filetype: ['nu'],
+    path: 'nu',
+  })
+endif
+# }}}
 
 def DisableDiag()
   g:LspOptionsSet({

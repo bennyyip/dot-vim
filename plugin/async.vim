@@ -4,7 +4,7 @@ import autoload '../autoload/rooter.vim'
 import autoload '../autoload/async.vim'
 
 command! -nargs=1 -complete=shellcmdline AsyncCmd async.Run(<q-args>, {'kind': 'echo', 'wall': true})
-command! -nargs=1 -bang -complete=shellcmdline AsyncQf async.Run(<q-args>, {'kind': 'qf', 'wall': true, 'jump': !<bang>0})
+command! -nargs=1 -bang -complete=shellcmdline AsyncQf async.Run(<q-args>, {'kind': 'qf', 'wall': true, 'jump': !<bang>0, 'copen': !<bang>0})
 command! -nargs=+ -bang -complete=shellcmdline AsyncSpawn async.Spawn(<f-args>)
 command! -bang AsyncReRun async.ReRun(<bang>0)
 command! -nargs=0 StopJobs async.StopJobs()
@@ -44,3 +44,8 @@ augroup END
 # TODO
 # command! -nargs=* Locate async#qfix(<q-args>, {'grepformat': "%f", "grepprg": "locate", "grep": 1})
 
+command! OdinRun AsyncQf odin run %:p:h
+command! OdinRunFile AsyncQf odin run -file %:p
+command! OdinCheck AsyncQf odin check -no-entry-point %:p:h
+command! OdinCheckFile AsyncQf odin check -no-entry-point -file %:p
+command! OdinCheckStrict AsyncQf odin check -vet -vet-tabs -strict-style -vet-style -warnings-as-errors -disallow-do -no-entry-point %:p:h

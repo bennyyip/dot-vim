@@ -114,7 +114,10 @@ export def Terminal()
     path = expand("%:p:h")
   endif
 
-  if executable("wt.exe")
+
+  if executable("rexapp.exe")
+    job_start(['rexapp.exe', '--cwd', path], { cwd: path })
+  elseif executable("wt.exe")
     job_start(['wt.exe', '-d', path], { cwd: path })
   elseif istmux
     job_start(["tmux", "split-window", "-h", "-c", path])

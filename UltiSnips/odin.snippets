@@ -8,6 +8,18 @@ $1 :: proc($2) $3 {
 }
 endsnippet
 
+snippet struct "New struct"
+$1 :: struct {
+	$0
+}
+endsnippet
+
+snippet main "New main function"
+main :: proc() {
+	$0
+}
+endsnippet
+
 snippet iferr "if err!=nil"
 if err != nil {
 	$0
@@ -24,6 +36,9 @@ import "core:fmt"
 
 println :: fmt.println
 printf :: fmt.printf
+
+import "shared:yb"
+dbg :: yb.dbg
 
 main :: proc() {
 	$0
@@ -49,4 +64,14 @@ endsnippet
 
 snippet tempa "context.temp_allocator" w
 context.temp_allocator
+endsnippet
+
+
+snippet tempguard "DEFAULT_TEMP_ALLOCATOR_TEMP_GUARD" w
+runtime.DEFAULT_TEMP_ALLOCATOR_TEMP_GUARD()
+context.allocator = context.temp_allocator
+endsnippet
+
+snippet ? "or_return" i
+or_return
 endsnippet
