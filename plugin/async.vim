@@ -44,8 +44,8 @@ augroup END
 # TODO
 # command! -nargs=* Locate async#qfix(<q-args>, {'grepformat': "%f", "grepprg": "locate", "grep": 1})
 
-command! OdinRun AsyncQf odin run %:p:h
-command! OdinRunFile AsyncQf odin run -file %:p
+command! -nargs=? OdinRun AsyncQf odin run %:p:h <args>
+command! -nargs=? OdinRunFile AsyncQf odin run -file %:p <args>
 command! OdinCheck AsyncQf odin check -no-entry-point %:p:h
 command! OdinCheckFile AsyncQf odin check -no-entry-point -file %:p
 command! OdinCheckStrict AsyncQf odin check -vet -vet-tabs -strict-style -vet-style -warnings-as-errors -disallow-do -no-entry-point %:p:h

@@ -110,7 +110,6 @@ endif
 # Lab {{{1
 # Pack 'tpope/vim-surround', {name: 'tpope-surround'}
 # Enhance {{{1
-Pack 'BourgeoisBear/clrzr'
 Pack 'dstein64/vim-startuptime'
 Pack 'junegunn/goyo.vim'
 Pack 'bootleq/vim-cycle'

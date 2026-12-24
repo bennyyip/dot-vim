@@ -210,10 +210,6 @@ command! -nargs=1 Doc call os.Doc(<q-args>)
 
 command! Nofile enew|set buftype=nofile
 
-command! OdinRoot {
-  execute $":edit {g:odin_root}"
-}
-
 def Watch(cmd: string, clear_only: bool)
   if exists('#ben_watch')
     augroup ben_watch
